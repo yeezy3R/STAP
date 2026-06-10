@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="label1.Text" xml:space="preserve">
+  <data name="btnTexto2.Text" xml:space="preserve">
     <value>Temos espaço para tudo e para todos — desde tecnologia, materiais escolares, roupa até objetos diversificados. Anuncie, participe e faça parte da nossa comunidade.STAP Trocas e Compras Seguras, e é exatamente isso que oferecemos: um ambiente na ESCO simples, seguro e acessível para comprar, vender e trocar.</value>
   </data>
 </root>

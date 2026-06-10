@@ -16,6 +16,14 @@ namespace STAP
 		public Anunciar()
 		{
 			InitializeComponent();
+			AppTheme.ApplyAnunciar(
+				this,
+				ptbLogo,
+				ptbImagem,
+				lblTexto,
+				btnTexto2,
+				txtBarraPesquisa,
+				btnPesquisar);
 		}
 
 		private void label1_Click(object sender, EventArgs e)

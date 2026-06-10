@@ -23,6 +23,20 @@ namespace STAP
 				btnEntrarRegistro,
 				btnPesquisar,
 				label1);
+			btnAnunciarVender.Click += (_, _) => AbrirAnunciar();
+			btnEntrarRegistro.Click += (_, _) => AbrirLogin();
+		}
+
+		private void AbrirAnunciar()
+		{
+			using Anunciar anunciar = new();
+			anunciar.ShowDialog(this);
+		}
+
+		private void AbrirLogin()
+		{
+			using F login = new();
+			login.ShowDialog(this);
 		}
 	}
 }
