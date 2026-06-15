@@ -40,6 +40,7 @@
             btnAnunciarHeaderSearch = new Button();
             btnAnunciarHeaderAccount = new Button();
             btnAnunciarHeaderSell = new Button();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)ptbLogo).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ptbImagem).BeginInit();
             SuspendLayout();
@@ -72,7 +73,7 @@
             lblTexto.ForeColor = Color.FromArgb(11, 16, 22);
             lblTexto.Location = new Point(240, 262);
             lblTexto.Name = "lblTexto";
-            lblTexto.Size = new Size(766, 48);
+            lblTexto.Size = new Size(769, 48);
             lblTexto.TabIndex = 3;
             lblTexto.Text = "O que queres anunciar?";
             lblTexto.TextAlign = ContentAlignment.MiddleCenter;
@@ -84,7 +85,7 @@
             btnTexto2.ForeColor = Color.FromArgb(48, 59, 72);
             btnTexto2.Location = new Point(137, 310);
             btnTexto2.Name = "btnTexto2";
-            btnTexto2.Size = new Size(983, 87);
+            btnTexto2.Size = new Size(986, 87);
             btnTexto2.TabIndex = 4;
             btnTexto2.Text = resources.GetString("btnTexto2.Text");
             btnTexto2.TextAlign = ContentAlignment.MiddleCenter;
@@ -116,6 +117,7 @@
             btnPesquisar.TabIndex = 6;
             btnPesquisar.Text = "Continuar";
             btnPesquisar.UseVisualStyleBackColor = false;
+            btnPesquisar.Click += btnPesquisar_Click;
             // 
             // lblAnunciarDesignerLogo
             // 
@@ -128,6 +130,7 @@
             lblAnunciarDesignerLogo.TabIndex = 7;
             lblAnunciarDesignerLogo.Text = "STAP";
             lblAnunciarDesignerLogo.TextAlign = ContentAlignment.MiddleLeft;
+            lblAnunciarDesignerLogo.Click += lblAnunciarDesignerLogo_Click;
             // 
             // txtAnunciarHeaderSearch
             // 
@@ -166,6 +169,7 @@
             btnAnunciarHeaderAccount.TabIndex = 10;
             btnAnunciarHeaderAccount.Text = "👤";
             btnAnunciarHeaderAccount.UseVisualStyleBackColor = false;
+            btnAnunciarHeaderAccount.Click += btnAnunciarHeaderAccount_Click;
             // 
             // btnAnunciarHeaderSell
             // 
@@ -180,13 +184,25 @@
             btnAnunciarHeaderSell.TabIndex = 11;
             btnAnunciarHeaderSell.Text = "Anunciar e Vender";
             btnAnunciarHeaderSell.UseVisualStyleBackColor = false;
+            btnAnunciarHeaderSell.Click += btnAnunciarHeaderSell_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(64, 484);
+            label1.Name = "label1";
+            label1.Size = new Size(189, 15);
+            label1.TabIndex = 18;
+            label1.Text = "Introduz pelo menos 16 caracteres";
             // 
             // Anunciar
             // 
             AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1246, 620);
+            ClientSize = new Size(1249, 621);
+            Controls.Add(label1);
             Controls.Add(btnAnunciarHeaderSell);
             Controls.Add(btnAnunciarHeaderAccount);
             Controls.Add(btnAnunciarHeaderSearch);
@@ -203,7 +219,7 @@
             MinimumSize = new Size(980, 620);
             Name = "Anunciar";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Anunciar";
+            Text = "STAP - Anunciar";
             ((System.ComponentModel.ISupportInitialize)ptbLogo).EndInit();
             ((System.ComponentModel.ISupportInitialize)ptbImagem).EndInit();
             ResumeLayout(false);
@@ -223,5 +239,6 @@
         private Button btnAnunciarHeaderSearch;
         private Button btnAnunciarHeaderAccount;
         private Button btnAnunciarHeaderSell;
+        private Label label1;
     }
 }

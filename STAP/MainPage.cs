@@ -10,33 +10,38 @@ using System.Windows.Forms;
 
 namespace STAP
 {
-	public partial class MainPage : Form
-	{
-		public MainPage()
-		{
-			InitializeComponent();
-			AppTheme.ApplyMainPage(
-				this,
-				ptbLogo,
-				txtPesquisa,
-				btnAnunciarVender,
-				btnEntrarRegistro,
-				btnPesquisar,
-				label1);
-			btnAnunciarVender.Click += (_, _) => AbrirAnunciar();
-			btnEntrarRegistro.Click += (_, _) => AbrirLogin();
-		}
+    public partial class MainPage : Form
+    {
+        public MainPage()
+        {
+            InitializeComponent();
+            AppTheme.ApplyMainPage(
+                this,
+                ptbLogo,
+                txtPesquisa,
+                btnAnunciarVender,
+                btnEntrarRegistro,
+                btnPesquisar,
+                label1);
+        }
 
-		private void AbrirAnunciar()
-		{
-			using Anunciar anunciar = new();
-			anunciar.ShowDialog(this);
-		}
 
-		private void AbrirLogin()
-		{
-			using F login = new();
-			login.ShowDialog(this);
-		}
-	}
+
+
+
+        private void btnEntrarRegistro_Click(object sender, EventArgs e)
+        {
+            Registro registro = new Registro();
+            registro.ShowDialog();
+        }
+
+
+        private void btnAnunciarVender_Click(object sender, EventArgs e)
+        {
+             Anunciar anunciar = new Anunciar();
+            this.Hide();
+            anunciar.ShowDialog();
+            this.Close();
+        }
+    }
 }

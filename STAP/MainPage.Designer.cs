@@ -76,7 +76,7 @@
             txtPesquisa.Margin = new Padding(3, 2, 3, 2);
             txtPesquisa.Name = "txtPesquisa";
             txtPesquisa.PlaceholderText = "O que procuras?";
-            txtPesquisa.Size = new Size(420, 31);
+            txtPesquisa.Size = new Size(420, 26);
             txtPesquisa.TabIndex = 1;
             // 
             // btnAnunciarVender
@@ -93,6 +93,7 @@
             btnAnunciarVender.TabIndex = 3;
             btnAnunciarVender.Text = "Anunciar e Vender";
             btnAnunciarVender.UseVisualStyleBackColor = false;
+            btnAnunciarVender.Click += btnAnunciarVender_Click;
             // 
             // btnEntrarRegistro
             // 
@@ -107,6 +108,7 @@
             btnEntrarRegistro.Size = new Size(54, 52);
             btnEntrarRegistro.TabIndex = 4;
             btnEntrarRegistro.UseVisualStyleBackColor = false;
+            btnEntrarRegistro.Click += btnEntrarRegistro_Click;
             // 
             // btnPesquisar
             // 
@@ -295,7 +297,7 @@
             // 
             // MainPage
             // 
-            AutoScaleDimensions = new SizeF(9F, 23F);
+            AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(1246, 700);
@@ -320,6 +322,7 @@
             pnlRoupa.ResumeLayout(false);
             pnlObjetos.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
