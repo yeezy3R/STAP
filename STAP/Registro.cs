@@ -1,93 +1,108 @@
-﻿using STAP.Services;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using STAP.Services;
 
 namespace STAP
 {
     public partial class Registro : Form
     {
         private readonly UserService _userService = new UserService();
-        public static string UserIdLogado = "";
+
+        /// <summary>Nome da conta criada (para preencher o login).</summary>
+        public string? NomeCriado { get; private set; }
+
         public Registro()
         {
             InitializeComponent();
-            AppTheme.ApplyRegister(
-                this,
-                ptbLogoApp,
-                txtUserName,
-                txtPassWord,
-                lblUserName,
-                lblPassWord,
-                lblEntrarConta,
-                btnCriarConta,
-                btnCriarGoogle,
-                btnLogin);
-            btnLogin.Click += (_, _) => Close();
         }
 
         private void Registro_Load(object sender, EventArgs e)
         {
+            ActiveControl = txtUserName;
+        }
 
+        private void btnMostrarPassword_Click(object sender, EventArgs e)
+        {
+            bool esconder = !txtPassWord.UseSystemPasswordChar;
+            txtPassWord.UseSystemPasswordChar = esconder;
+            txtConfirmar.UseSystemPasswordChar = esconder;
+            btnMostrarPassword.Text = esconder ? "Mostrar" : "Ocultar";
         }
 
         private async void btnCriarConta_Click(object sender, EventArgs e)
         {
             string username = txtUserName.Text.Trim();
-            string password = txtPassWord.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(username))
-            {
-                MessageBox.Show("O nome de utilizador não pode estar vazio.");
-                return;
-            }
+            string password = txtPassWord.Text;
 
             if (username.Length < 3)
             {
-                MessageBox.Show("O nome de utilizador deve ter pelo menos 3 caracteres.");
+                Erro("O nome de utilizador deve ter pelo menos 3 caracteres.", frmUserName);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(password))
+            if (username.Contains(' '))
             {
-                MessageBox.Show("A password não pode estar vazia.");
+                Erro("O nome de utilizador não pode ter espaços.", frmUserName);
                 return;
             }
 
             if (password.Length < 6)
             {
-                MessageBox.Show("A password deve ter pelo menos 6 caracteres.");
+                Erro("A palavra-passe deve ter pelo menos 6 caracteres.", frmPassWord);
                 return;
             }
 
-            bool ok = await _userService.RegisterAsync(username, password);
-
-            if (ok)
+            if (password != txtConfirmar.Text)
             {
-                MessageBox.Show("Conta criada com sucesso!");
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Este nome de utilizador já está registado.");
+                Erro("As palavras-passe não coincidem.", frmConfirmar);
+                return;
             }
 
-
+            btnCriarConta.Enabled = false;
+            btnCriarConta.Text = "A criar conta…";
+            UseWaitCursor = true;
+            lblErro.Text = "";
+            try
+            {
+                bool ok = await _userService.RegisterAsync(username, password);
+                if (ok)
+                {
+                    NomeCriado = username;
+                    DialogResult = DialogResult.OK;
+                    Close();
+                }
+                else
+                {
+                    Erro("Este nome de utilizador já está registado.", frmUserName);
+                }
+            }
+            catch (Exception)
+            {
+                Erro(Navegacao.ErroLigacao, null);
+            }
+            finally
+            {
+                if (!IsDisposed)
+                {
+                    btnCriarConta.Enabled = true;
+                    btnCriarConta.Text = "Criar conta";
+                    UseWaitCursor = false;
+                }
+            }
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            Login login = new Login();
-            this.Hide();
-            login.ShowDialog();
-            this.Close();
+            DialogResult = DialogResult.Cancel;
+            Close();
+        }
+
+        private void Erro(string texto, Controles.StapInputFrame? campo)
+        {
+            lblErro.Text = texto;
+            if (campo != null)
+            {
+                campo.Invalid = true;
+                campo.Controls[0].Focus();
+            }
         }
     }
 }
-

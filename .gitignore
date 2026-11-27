@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# STAP: configuração local com a palavra-passe da base de dados (não partilhar)
+STAP/appsettings.json
