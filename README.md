@@ -1,164 +1,232 @@
+<div align="center">
+
 # STAP
 
-**STAP** é uma aplicação de secretária (Windows) para a comunidade escolar **comprar, vender e trocar** objetos usados: tecnologia, materiais escolares, roupa e outros. Os anúncios, as contas, as mensagens e as avaliações ficam guardados no **MongoDB Atlas**.
+**Buy, sell and trade second-hand items inside your school community.**
 
-O visual usa preto (tinta) e dourado, a fonte Segoe UI e cantos arredondados, e tem também **modo escuro**.
+[![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
+[![.NET 9](https://img.shields.io/badge/.NET%209-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![WinForms](https://img.shields.io/badge/WinForms-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://learn.microsoft.com/dotnet/desktop/winforms/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+
+[![Status](https://img.shields.io/badge/status-in%20development-f2c14e?style=for-the-badge&labelColor=0d1117)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-e6e6ea?style=for-the-badge&labelColor=0d1117)]()
+
+</div>
 
 ---
 
-## Funcionalidades
+> [!NOTE]
+> **School project.** STAP started as a school project. The core is fully working and connected to MongoDB Atlas, and new features are still being added.
 
-**Explorar anúncios (não é preciso conta)**
-- Pesquisa em tempo real: a lista atualiza enquanto escreves.
-- Filtros por categoria, tipo (venda ou troca), preço mínimo e máximo e localidade.
-- Ordenação por mais recentes, mais antigos, preço mais baixo ou preço mais alto.
-- Paginação com o botão "Carregar mais anúncios" (24 de cada vez) e contador de resultados.
-- Página de detalhes com galeria de fotos, descrição, contactos (com botão de copiar) e a avaliação do vendedor.
+## Table of contents
 
-**Com conta**
-- Registo e login, com as palavras-passe guardadas com PBKDF2-SHA256 (sal aleatório e 100 000 iterações).
-- Publicar, editar e eliminar anúncios, com até 4 fotos (arrastar e largar). As fotos são comprimidas e é gerada uma miniatura para as listas.
-- Preço: obrigatório na **venda** e opcional na **troca** (como "valor estimado").
-- **Favoritos**: guardas anúncios e podes filtrar a página principal só por eles.
-- **Mensagens**: conversa com o vendedor de cada anúncio. As mensagens novas chegam de 4 em 4 segundos e as não lidas aparecem como contador no ícone.
-- **ropostas de troca**: ofereces um anúncio teu em troca de outro. A outra pessoa aceita ou recusa no Perfil.
-- **Avaliações**: de 1 a 5 estrelas, com comentário. Só pode avaliar quem já falou com o vendedor ou fez uma troca aceite com ele.
-- **Perfil**, com os separadores Anúncios, Favoritos, Propostas, Dados pessoais e Segurança (mudar a palavra-passe).
-- **Modo escuro**: o botão da lua no topo da página principal. A escolha fica guardada.
+- [About](#about)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Database](#database)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Known limitations](#known-limitations)
+- [What I learned](#what-i-learned)
 
-### Atalhos de teclado (página principal)
+---
 
-| Atalho | Ação |
+## About
+
+STAP is a Windows desktop marketplace where students can **sell, buy and swap** used things: tech, school supplies, clothes and more. Anyone can browse ads without an account. With an account you can publish ads with photos, chat with sellers, send trade offers and rate the people you dealt with.
+
+Everything is stored in **MongoDB Atlas**. The interface is drawn with my own custom controls in a black-and-gold palette, with Segoe UI, rounded corners and a full **dark mode**.
+
+STAP also has a companion REST API: [STAP API](https://github.com/yeezy3R/STAP_API).
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/main-light.png" width="49%" alt="Main page, light mode" />
+  <img src="docs/screenshots/main-dark.png" width="49%" alt="Main page, dark mode" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/ad-details.png" width="49%" alt="Ad details" />
+  <img src="docs/screenshots/messages.png" width="49%" alt="Messages" />
+</p>
+
+<!-- To add screenshots: create the folder docs/screenshots, save the images with the names above and push. -->
+
+## Features
+
+### Browse (no account needed)
+
+| Feature | Description |
 |---|---|
-| `Ctrl+F` | Ir para a pesquisa |
-| `Ctrl+N` | Novo anúncio |
-| `Ctrl+M` | Mensagens |
-| `F5` | Atualizar a lista |
-| `Esc` | Limpar a pesquisa |
-| `Enter` | Pesquisar ou enviar (nos formulários) |
+| Live search | The list updates while you type. |
+| Filters | Category, type (sale or trade), minimum and maximum price, and location. |
+| Sorting | Newest, oldest, lowest price or highest price. |
+| Pagination | "Load more ads" button (24 at a time) with a result counter. |
+| Ad details | Photo gallery, description, contacts with a copy button, and the seller's rating. |
 
----
+### With an account
 
-## Tecnologias
+| Feature | Description |
+|---|---|
+| Accounts | Sign up and log in. Passwords are hashed with **PBKDF2-SHA256** (random salt, 100,000 iterations). |
+| Ads | Create, edit and delete ads with up to 4 photos (drag and drop). Photos are compressed and a thumbnail is generated for lists. |
+| Pricing | Required for **sales**, optional for **trades** (shown as an estimated value). |
+| Favourites | Save ads and filter the main page to show only them. |
+| Messages | A chat with the seller of each ad. New messages are checked every 4 seconds and unread ones show as a badge. |
+| Trade offers | Offer one of your ads in exchange for someone else's. They accept or decline from their profile. |
+| Ratings | 1 to 5 stars with a comment. Only people who talked to the seller or completed a trade with them can rate. |
+| Profile | Tabs for Ads, Favourites, Offers, Personal data and Security (change password). |
+| Dark mode | Moon button on the main page. Your choice is remembered. |
 
-- C# com **.NET 9** e **Windows Forms** (`net9.0-windows`)
-- **MongoDB.Driver 3.9** e MongoDB Atlas
-- Controlos visuais próprios (`Controles/StapControls.cs`), que aparecem também no **designer do Visual Studio**
+### Keyboard shortcuts (main page)
 
-## Requisitos
+| Shortcut | Action |
+|---|---|
+| `Ctrl+F` | Focus search |
+| `Ctrl+N` | New ad |
+| `Ctrl+M` | Messages |
+| `F5` | Refresh the list |
+| `Esc` | Clear search |
+| `Enter` | Search or submit (in forms) |
 
-- Windows 10 ou 11
-- [Visual Studio 2022](https://visualstudio.microsoft.com/) (versão 17.12 ou superior), com a carga de trabalho **"Desenvolvimento para desktop com .NET"**, ou então o [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
-- Uma base de dados MongoDB, por exemplo um cluster gratuito no [MongoDB Atlas](https://www.mongodb.com/atlas)
-- Ligação à internet
+## Tech stack
 
----
+| Layer | Technology |
+|---|---|
+| Language | C# |
+| Framework | .NET 9, Windows Forms (`net9.0-windows`) |
+| Database | MongoDB Atlas with `MongoDB.Driver` 3.9 |
+| UI | Custom controls (`Controles/StapControls.cs`) that also render in the Visual Studio designer |
+| Security | PBKDF2-SHA256 password hashing, secrets kept out of the code |
 
-## Configuração
+## Getting started
 
-A palavra-passe da base de dados **não está no código**. A aplicação procura a connection string por esta ordem:
+### Requirements
 
-1. A variável de ambiente `STAP_MONGO_URI`
-2. O ficheiro `appsettings.json` ao lado do `STAP.exe` (é copiado automaticamente a partir de `STAP/appsettings.json`)
-3. O ficheiro `%AppData%\STAP\appsettings.json`
+- Windows 10 or 11
+- [Visual Studio 2022](https://visualstudio.microsoft.com/) 17.12 or later with the **.NET desktop development** workload, or the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- A MongoDB database (a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster works)
 
-### Passos
+### Configuration
 
-1. Copia `STAP/appsettings.example.json` para `STAP/appsettings.json`.
-2. Põe lá a tua connection string:
+The database password is **not in the code**. STAP looks for the connection string in this order:
+
+1. The `STAP_MONGO_URI` environment variable
+2. `appsettings.json` next to `STAP.exe` (copied automatically from `STAP/appsettings.json`)
+3. `%AppData%\STAP\appsettings.json`
+
+Steps:
+
+1. Copy `STAP/appsettings.example.json` to `STAP/appsettings.json`.
+2. Add your connection string:
 
    ```json
    {
-     "MongoUri": "mongodb+srv://UTILIZADOR:PALAVRA-PASSE@servidor.mongodb.net/STAP?retryWrites=true&w=majority"
+     "MongoUri": "mongodb+srv://USER:PASSWORD@server.mongodb.net/STAP?retryWrites=true&w=majority"
    }
    ```
 
-3. No MongoDB Atlas, em **Network Access**, autoriza o teu IP (ou `0.0.0.0/0` só para testes).
+3. In MongoDB Atlas, under **Network Access**, allow your IP address.
 
-> O `appsettings.json` está no `.gitignore`. **Nunca o envies para o Git.** Se uma palavra-passe já foi publicada, muda-a no Atlas (Database Access) e atualiza o ficheiro.
+> [!WARNING]
+> `appsettings.json` is in `.gitignore`. Never commit it. If a password was ever pushed, change it in Atlas (Database Access) and update the file.
 
-Se faltar a configuração, a aplicação mostra uma mensagem a explicar o que fazer e fecha.
+If the configuration is missing, the app shows a message explaining what to do and closes.
 
-### Base de dados
+### Run
 
-A base de dados chama-se `STAP` (ou o nome que vier na connection string). As coleções são criadas automaticamente na primeira utilização:
+**Visual Studio:** open `STAP.sln` and press **F5**.
 
-| Coleção | Conteúdo |
-|---|---|
-| `Users` | Contas (nome, hash da palavra-passe, dados de perfil, favoritos) |
-| `Ads` | Anúncios (fotos em JPEG base64, miniatura, preço, tipo) |
-| `Conversas` | Uma conversa por anúncio e interessado (id `{AdId}_{CompradorId}`) |
-| `Mensagens` | Mensagens de cada conversa |
-| `Propostas` | Propostas de troca (Pendente, Aceite, Recusada ou Cancelada) |
-| `Avaliacoes` | Avaliações dos vendedores (id `{VendedorId}_{AutorId}`) |
+**Command line:**
 
----
-
-## Como executar
-
-**No Visual Studio**
-1. Abre o `STAP.sln`.
-2. Confirma que o `STAP/appsettings.json` existe (ver Configuração).
-3. Carrega em **F5**.
-
-**Na linha de comandos**
 ```bash
 dotnet build STAP.sln -c Release
 dotnet run --project STAP
 ```
 
-### Problema conhecido: Smart App Control
+> [!TIP]
+> If you get `FileLoadException ... 0x800711C7` when opening the app or the designer, Windows **Smart App Control** is blocking the unsigned `STAP.dll` you just built. You can turn it off in Windows Security, under App & browser control. Once it's off, you can only turn it back on by reinstalling Windows.
 
-Se aparecer `FileLoadException ... 0x800711C7` ao abrir a app ou o designer, é o **Smart App Control** do Windows a bloquear o `STAP.dll`, porque é compilado por ti e não está assinado. Para resolver, vai a **Segurança do Windows → Controlo de aplicações e browser → Smart App Control → Desligado**. Atenção: depois de desligado, só volta a ligar se reinstalares o Windows.
+## Database
 
----
+The database is called `STAP` (or whatever name is in the connection string). Collections are created automatically the first time they're used.
 
-## Estrutura do projeto
+| Collection | Contents |
+|---|---|
+| `Users` | Accounts (name, password hash, profile data, favourites) |
+| `Ads` | Ads (JPEG photos in base64, thumbnail, price, type) |
+| `Conversas` | One conversation per ad and buyer (id `{AdId}_{BuyerId}`) |
+| `Mensagens` | Messages in each conversation |
+| `Propostas` | Trade offers (Pending, Accepted, Declined or Cancelled) |
+| `Avaliacoes` | Seller ratings (id `{SellerId}_{AuthorId}`) |
+
+## Project structure
 
 ```
 STAP/
-├── Program.cs                 # Arranque: verifica a configuração e carrega o tema
-├── AppTheme.cs                # Cores (claro/escuro), fontes, ícones e desenho vetorial
-├── Navegacao.cs               # Abrir ecrãs, login, favoritos e mensagens de erro
+├── Program.cs                 # Startup: checks configuration and loads the theme
+├── AppTheme.cs                # Colours (light/dark), fonts, icons and vector drawing
+├── Navegacao.cs               # Opening screens, login, favourites and error messages
 ├── Controles/
-│   └── StapControls.cs        # Botões, campos, cartões, estrelas, balões de chat…
+│   └── StapControls.cs        # Buttons, inputs, cards, stars, chat bubbles...
 ├── Modelos/
-│   ├── Ad.cs                  # Anúncio
-│   ├── User.cs                # Utilizador
-│   └── Social.cs              # Conversa, Mensagem, Proposta, Avaliacao
+│   ├── Ad.cs                  # Ad
+│   ├── User.cs                # User
+│   └── Social.cs              # Conversation, Message, Offer, Rating
 ├── Services/
-│   ├── Configuracao.cs        # Lê o appsettings.json e as preferências locais
-│   ├── Database.cs            # Ligação ao MongoDB
-│   ├── MongoDBService.cs      # Anúncios: pesquisa, filtros, ordenação, paginação
-│   ├── UserService.cs         # Contas, palavras-passe e favoritos
-│   ├── SocialService.cs       # Mensagens, propostas e avaliações
-│   ├── ImageHelper.cs         # Compressão de fotos e miniaturas
-│   └── Sessao.cs              # Utilizador com sessão iniciada
-├── MainPage.cs                # Página principal (pesquisa e filtros)
-├── Login.cs / Registro.cs     # Entrar e criar conta
-├── Anunciar.cs                # Primeiro passo para anunciar
-├── CriaProduto.cs             # Criar ou editar um anúncio
-├── DetalhesAnuncio.cs         # Ver um anúncio
-├── Perfil.cs                  # O meu perfil
+│   ├── Configuracao.cs        # Reads appsettings.json and local preferences
+│   ├── Database.cs            # MongoDB connection
+│   ├── MongoDBService.cs      # Ads: search, filters, sorting, pagination
+│   ├── UserService.cs         # Accounts, passwords and favourites
+│   ├── SocialService.cs       # Messages, offers and ratings
+│   ├── ImageHelper.cs         # Photo compression and thumbnails
+│   └── Sessao.cs              # Logged-in user
+├── MainPage.cs                # Main page (search and filters)
+├── Login.cs / Registro.cs     # Log in and sign up
+├── Anunciar.cs                # First step to post an ad
+├── CriaProduto.cs             # Create or edit an ad
+├── DetalhesAnuncio.cs         # Ad details
+├── Perfil.cs                  # My profile
 ├── Mensagens.cs               # Chat
-├── PropostaTroca.cs           # Escolher o anúncio a oferecer numa troca
-├── Avaliar.cs                 # Avaliar um vendedor
-├── appsettings.example.json   # Modelo de configuração (sem segredos)
-└── appsettings.json           # A tua configuração (NÃO vai para o Git)
+├── PropostaTroca.cs           # Pick the ad to offer in a trade
+├── Avaliar.cs                 # Rate a seller
+└── appsettings.example.json   # Configuration template (no secrets)
 ```
 
-Cada ecrã tem um ficheiro `*.Designer.cs`. Os controlos `Stap*` desenham-se sozinhos, por isso o aspeto final aparece também na pré-visualização do designer.
+Local preferences are saved in `%AppData%\STAP\` (`ultimo_utilizador.txt` for the last username and `tema.txt` for the theme).
 
-### Dados guardados no computador
+## Roadmap
 
-Ficam em `%AppData%\STAP\`:
-- `ultimo_utilizador.txt`: o último nome de utilizador, para preencher o login
-- `tema.txt`: a escolha de tema (`claro` ou `escuro`)
+- [x] Accounts with secure password hashing
+- [x] Ads with photos, filters, sorting and pagination
+- [x] Messages, trade offers, ratings and favourites
+- [x] Dark mode
+- [ ] Use the [STAP API](https://github.com/yeezy3R/STAP_API) instead of connecting to MongoDB directly
+- [ ] Real-time messages instead of polling
+- [ ] Downloadable release (`.exe`)
+
+## Known limitations
+
+- Windows only (WinForms).
+- The app connects straight to MongoDB, so every installation needs its own connection string.
+- Messages are refreshed every 4 seconds rather than pushed in real time.
+- The project still references `Guna.UI2.WinForms`, `Supabase` and `System.Data.OleDb`, which the current code doesn't use.
+
+## What I learned
+
+- Modelling a real app in MongoDB: users, ads, conversations, offers and ratings.
+- Storing passwords properly with salted PBKDF2 instead of plain text.
+- Keeping secrets out of Git with configuration files and environment variables.
+- Building reusable custom WinForms controls with a light and dark design system.
+- Handling images: compression, thumbnails and drag and drop.
 
 ---
 
-## Notas para quem desenvolve
+<div align="center">
 
-- Cores novas devem vir dos tokens do `AppTheme` (por exemplo `AppTheme.Muted` ou `AppTheme.Danger`) e não de `Color.FromArgb(...)`. Assim funcionam no modo escuro.
-- Nos controlos `Stap*`, cada propriedade pública editável precisa de `[DefaultValue]` ou de `ShouldSerializeX()`. Sem isso, o analisador do designer (WFO1000) dá erro de compilação.
-- O projeto ainda inclui os pacotes `Guna.UI2.WinForms`, `Supabase` e `System.Data.OleDb`, que o código atual não usa e podem ser removidos.
+Made by **[Diogo Ferreira](https://github.com/yeezy3R)** · [Portfolio](https://yeezy3R.github.io) · [LinkedIn](https://www.linkedin.com/in/diogo-ferreira-24b298446/)
+
+</div>
